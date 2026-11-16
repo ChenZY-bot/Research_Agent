@@ -1,0 +1,14 @@
+# 模型配置。
+#
+# 对话模型走任意 OpenAI 兼容端点（默认火山方舟 Ark）。
+# endpoint id 请填自己的：在方舟控制台创建推理接入点后得到，形如 ep-2026xxxxxxxx-xxxxx
+# 也可以用环境变量 ARK_CHAT_MODEL 覆盖，避免把个人 endpoint 写进仓库。
+chat_model_name: "ep-xxxxxxxxxxxxx-xxxxx"
+
+# 本地 embedding（Ollama），需先 `ollama pull bge-m3`
+embedding_model_name: "bge-m3:latest"
+
+# 本地 reranker 目录（相对项目根，或写绝对路径）。
+# 留空 = 不做精排，直接用向量召回，功能仍可用。
+# 下载：https://huggingface.co/BAAI/bge-reranker-v2-m3
+reranker_model_name: ""

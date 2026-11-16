@@ -1,0 +1,5 @@
+# 三套 prompt 的路径，全部相对项目根。
+# 换 prompt 只需改这里，不用动代码。
+planner_prompt_path: ./prompt/Planner_Prompt.txt
+reflection_prompt_path: ./prompt/Reflction_Prompt.txt
+react_prompt_path: ./prompt/React_System_Prompt.txt

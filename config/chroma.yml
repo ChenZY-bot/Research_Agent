@@ -1,0 +1,29 @@
+# 向量库与检索配置。
+# 所有路径都相对项目根，换机器不用改；也可以用环境变量覆盖（见下方注释）。
+
+# 知识库 collection
+collection_name: research_collection
+
+# 向量库持久化目录（相对项目根）
+persist_directory: ./chroma_db
+
+# 召回条数
+k: 6
+top_k: 8
+
+# ============================================================
+# 论文数据目录：把 PDF/TXT/CSV/XLSX 放这里再跑 rag/data_ingestion.py
+# 也可以设环境变量 RESEARCH_DATA_DIR 覆盖
+# ============================================================
+data_path: ./data/papers
+
+# MinerU 解析结果的输出目录（相对项目根）
+output_path: ./output/mineru
+
+# 允许入库的文件后缀
+allow_knowledge_file_type: ['pdf', 'txt', 'csv', 'xlsx']
+
+# 切片
+chunk_size: 500
+chunk_overlap: 50
+separators: ["\n\n", "\n", ".", "!", "?", "。", "？", "！", " ", ""]
