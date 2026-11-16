@@ -1,0 +1,46 @@
+# 科研助手 Agent 依赖
+# 版本用上下限区间：只写 >= 会在半年后装出跑不起来的组合
+
+# 前端
+streamlit>=1.30,<2
+
+# 数据处理与绘图
+pandas>=2.0,<3
+numpy>=1.24,<3
+scipy>=1.10,<2
+matplotlib>=3.7,<4
+seaborn>=0.12,<1
+Pillow>=10.0
+
+# 本地 reranker（可选：没配置 reranker 目录时自动跳过精排）
+torch>=2.0
+transformers>=4.38,<5
+sentence-transformers>=2.7,<4
+
+# LangGraph / LangChain
+langgraph>=0.2,<0.4
+langchain-core>=0.3,<0.4
+langchain-community>=0.3,<0.4
+langchain-chroma>=0.1,<0.3
+langchain-text-splitters>=0.3,<0.4
+langchain-ollama>=0.2,<0.4
+langchain-openai>=0.2,<0.4
+
+# 向量库（chromadb 0.6.x 在 Windows 上要 MSVC 编译 hnswlib，1.x 有预编译轮子）
+chromadb>=1.0,<2
+
+# 文献解析与检索
+pdfplumber>=0.10
+pypdf>=4.0
+arxiv>=2.1
+semanticscholar>=0.7
+requests>=2.31
+# PubMed 检索需要（原来漏登记，导致 search_pubmed 直接 AttributeError）
+biopython>=1.81
+
+# 配置
+PyYAML>=6.0
+python-dotenv>=1.0
+
+# 测试（tests 只依赖标准库，装了 pytest 更好用，不装也能跑 unittest）
+pytest>=8.0
